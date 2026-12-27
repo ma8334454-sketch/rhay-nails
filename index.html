@@ -1,59 +1,130 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RHAY NAILS | Agendamentos</title>
-<meta name="description" content="Agende seu horário na RHAY NAILS em Ribeirópolis, Praia Grande.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RHAY NAILS | Beleza e Elegância</title>
+<meta name="description" content="Agende seu horário na RHAY NAILS. Unhas com beleza, cuidado e sofisticação em Ribeirópolis, Praia Grande.">
 <style>
-:root{--gold:#b18a45;--ink:#29251f;--cream:#fbf8f2;--line:#eadfca}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
-header{padding:34px 20px 26px;text-align:center;background:linear-gradient(135deg,#fff,#f4ead8);border-bottom:1px solid var(--line)}
-.crown{color:var(--gold);font-size:25px;letter-spacing:8px}h1{font-size:clamp(34px,8vw,54px);letter-spacing:5px;margin:10px 0 4px;font-weight:500}.sub{font:12px Arial,sans-serif;letter-spacing:4px;color:#8b7043}
-main{max-width:760px;margin:auto;padding:26px 18px 50px}.intro{text-align:center;font-size:18px;line-height:1.6;margin:8px auto 28px;max-width:560px}
-h2{text-align:center;font-size:25px;font-weight:500;margin:28px 0 16px}.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.service{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}.service strong{display:block;font-size:18px;font-weight:500}.price{color:var(--gold);font: bold 17px Arial,sans-serif;margin-top:9px}
-form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:13px}
-label{font:13px Arial,sans-serif;color:#665b4c}input,select,textarea{width:100%;margin-top:6px;padding:13px;border:1px solid #ded4c3;border-radius:9px;background:#fff;font:16px Arial,sans-serif;color:var(--ink)}
-button{border:0;border-radius:30px;background:var(--gold);color:white;padding:15px 20px;font:bold 15px Arial,sans-serif;letter-spacing:1px}
-.note{text-align:center;color:#766b5b;font:13px/1.6 Arial,sans-serif;margin:16px 5px}
-footer{text-align:center;padding:24px 10px;border-top:1px solid var(--line);font:14px/1.8 Arial,sans-serif;color:#665b4c}a{color:#8c6b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fffdf9;color:#30251c}
+header{padding:22px 18px;text-align:center;background:#fff;border-bottom:1px solid #ead9b9}
+.logo{font-family:Georgia,serif;font-size:35px;letter-spacing:5px;color:#ad8746}
+header p{font-size:10px;letter-spacing:4px;color:#8b7655;margin-top:5px}
+.hero{padding:65px 22px;text-align:center;background:linear-gradient(135deg,#f7f0e5,#fffdf9)}
+.hero h1{font-family:Georgia,serif;font-size:36px;font-weight:normal;color:#9c7639;line-height:1.2}
+.hero p{margin:17px auto;max-width:340px;line-height:1.7;color:#6c6257}
+.btn{display:inline-block;background:#ae8848;color:white;text-decoration:none;padding:15px 25px;border-radius:3px;font-weight:bold;letter-spacing:1px;border:0;cursor:pointer}
+section{padding:38px 20px;max-width:850px;margin:auto}
+h2{text-align:center;font-family:Georgia,serif;color:#a17a3e;font-size:27px;font-weight:normal;margin-bottom:25px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.service{padding:20px;background:white;border:1px solid #eadfc9;border-radius:5px}
+.service h3{font-family:Georgia,serif;font-size:19px;font-weight:normal}
+.price{color:#a17a3e;font-weight:bold;margin-top:10px}
+.service small{display:block;color:#81786d;margin-top:6px}
+form{background:#fff;padding:22px;border:1px solid #eadfc9;border-radius:5px}
+label{display:block;margin:15px 0 7px;font-size:14px}
+input,select{width:100%;padding:14px;border:1px solid #ddcfb7;border-radius:3px;background:#fffdf9;font-size:16px;color:#30251c}
+form button{width:100%;margin-top:22px}
+.info{text-align:center;line-height:1.9;color:#6f6559}
+footer{text-align:center;padding:30px 15px;background:#f5eee3;color:#78684e;font-size:13px;line-height:2}
+.gold{color:#a17a3e}
 </style>
 </head>
 <body>
-<header><div class="crown">✧ ♛ ✧</div><h1>RHAY NAILS</h1><div class="sub">BELEZA • ELEGÂNCIA • CUIDADO</div></header>
-<main>
-<p class="intro">Realce sua beleza com um atendimento delicado e especial. Escolha seu serviço e envie sua solicitação de horário pelo WhatsApp.</p>
+
+<header>
+<div class="logo">RHAY NAILS</div>
+<p>BELEZA • ELEGÂNCIA • CUIDADO</p>
+</header>
+
+<div class="hero">
+<h1>Suas unhas merecem esse cuidado.</h1>
+<p>Realce sua beleza com delicadeza, sofisticação e um atendimento pensado especialmente para você.</p>
+<a class="btn" href="#agendar">AGENDAR MEU HORÁRIO</a>
+</div>
+
+<section>
 <h2>Nossos serviços</h2>
-<section class="services">
-<div class="service"><strong>Molde F1</strong><div class="price">R$ 70,00</div></div>
-<div class="service"><strong>Manutenção</strong><div class="price">R$ 50,00</div></div>
-<div class="service"><strong>Gel na tips</strong><div class="price">Consulte</div></div>
-<div class="service"><strong>Postiça realista</strong><div class="price">Consulte</div></div>
-<div class="service"><strong>Molde russo</strong><div class="price">Consulte</div></div>
-<div class="service"><strong>Banho de gel</strong><div class="price">Consulte</div></div>
-<div class="service"><strong>Esmaltação em gel</strong><div class="price">Consulte</div></div>
-<div class="service"><strong>Esmaltação tradicional</strong><div class="price">Consulte</div></div>
-<div class="service"><strong>Plástica dos pés</strong><div class="price">Consulte</div></div>
+<div class="services">
+<div class="service"><h3>Molde F1</h3><div class="price">R$ 70,00</div><small>Sinal de 50%: R$ 35,00</small></div>
+<div class="service"><h3>Manutenção</h3><div class="price">R$ 50,00</div><small>Sinal de 50%: R$ 25,00</small></div>
+<div class="service"><h3>Gel na tips</h3><div class="price">Consulte valor</div></div>
+<div class="service"><h3>Postiça realista</h3><div class="price">Consulte valor</div></div>
+<div class="service"><h3>Molde russo</h3><div class="price">Consulte valor</div></div>
+<div class="service"><h3>Banho de gel</h3><div class="price">Consulte valor</div></div>
+<div class="service"><h3>Esmaltação em gel</h3><div class="price">Consulte valor</div></div>
+<div class="service"><h3>Esmaltação tradicional</h3><div class="price">Consulte valor</div></div>
+<div class="service"><h3>Plástica dos pés</h3><div class="price">Consulte valor</div></div>
+</div>
 </section>
-<h2>Solicite seu agendamento</h2>
+
+<section id="agendar">
+<h2>Agende seu momento</h2>
 <form id="booking">
-<label>Seu nome<input id="name" required placeholder="Digite seu nome"></label>
-<label>Serviço<select id="service" required><option value="">Escolha um serviço</option><option>Molde F1 — R$ 70,00</option><option>Manutenção — R$ 50,00</option><option>Gel na tips</option><option>Postiça realista</option><option>Molde russo</option><option>Banho de gel</option><option>Esmaltação em gel</option><option>Esmaltação tradicional</option><option>Plástica dos pés</option></select></label>
-<label>Dia desejado<input id="date" type="date" required></label>
-<label>Horário desejado<input id="time" type="time" required></label>
-<label>Observações (opcional)<textarea id="notes" rows="3" placeholder="Conte algum detalhe, se desejar"></textarea></label>
-<button type="submit">ENVIAR PELO WHATSAPP</button>
+<label for="nome">Seu nome</label>
+<input id="nome" required placeholder="Digite seu nome">
+
+<label for="servico">Escolha o serviço</label>
+<select id="servico" required>
+<option value="">Selecione</option>
+<option>Molde F1 - R$ 70,00</option>
+<option>Manutenção - R$ 50,00</option>
+<option>Gel na tips</option>
+<option>Postiça realista</option>
+<option>Molde russo</option>
+<option>Banho de gel</option>
+<option>Esmaltação em gel</option>
+<option>Esmaltação tradicional</option>
+<option>Plástica dos pés</option>
+</select>
+
+<label for="dia">Escolha o dia desejado</label>
+<input id="dia" type="date" required>
+
+<label for="hora">Horário desejado</label>
+<input id="hora" type="time" required>
+
+<button class="btn" type="submit">ENVIAR AGENDAMENTO PELO WHATSAPP</button>
 </form>
-<p class="note">Seu pedido será enviado como solicitação. O horário só fica confirmado após nosso retorno pelo WhatsApp. Para reservar, é necessário sinal de 50%.</p>
-</main>
-<footer><strong>RHAY NAILS</strong><br>Av. Raul Pompéia, 644 — Ribeirópolis, Praia Grande/SP<br>WhatsApp: (13) 95548-2368<br>Instagram: @rhaynails4</footer>
+</section>
+
+<section>
+<h2>Onde estamos</h2>
+<div class="info">
+<p><strong>RHAY NAILS</strong></p>
+<p>Av. Raul Pompéia, 644</p>
+<p>Ribeirópolis — Praia Grande/SP</p>
+<p>WhatsApp: (13) 95548-2368</p>
+<p>Instagram: <span class="gold">@rhaynails4</span></p>
+</div>
+</section>
+
+<footer>
+RHAY NAILS<br>
+Sua beleza, nosso cuidado.<br>
+© 2026 RHAY NAILS
+</footer>
+
 <script>
+const dia=document.getElementById('dia');
+const hoje=new Date();
+const ano=hoje.getFullYear();
+const mes=String(hoje.getMonth()+1).padStart(2,'0');
+const data=String(hoje.getDate()).padStart(2,'0');
+dia.min=`${ano}-${mes}-${data}`;
+
 document.getElementById('booking').addEventListener('submit',function(e){
 e.preventDefault();
-const v=id=>document.getElementById(id).value;
-const msg=`Olá! Gostaria de solicitar um agendamento na RHAY NAILS.%0A%0ANome: ${encodeURIComponent(v('name'))}%0AServiço: ${encodeURIComponent(v('service'))}%0ADia: ${encodeURIComponent(v('date'))}%0AHorário: ${encodeURIComponent(v('time'))}%0AObservações: ${encodeURIComponent(v('notes')||'Não informado')}`;
-location.href='https://wa.me/5513955482368?text='+msg;
+const nome=document.getElementById('nome').value.trim();
+const servico=document.getElementById('servico').value;
+const dataEscolhida=document.getElementById('dia').value;
+const hora=document.getElementById('hora').value;
+const dataFormatada=dataEscolhida.split('-').reverse().join('/');
+const mensagem=`Olá! Quero solicitar um agendamento na RHAY NAILS.%0A%0ANome: ${encodeURIComponent(nome)}%0AServiço: ${encodeURIComponent(servico)}%0ADia: ${dataFormatada}%0AHorário desejado: ${hora}%0A%0AGostaria de confirmar a disponibilidade e receber as informações para pagamento do sinal de 50%.`;
+window.open(`https://wa.me/5513955482368?text=${mensagem}`,'_blank');
 });
 </script>
-</body></html>
+</body>
+</html>
