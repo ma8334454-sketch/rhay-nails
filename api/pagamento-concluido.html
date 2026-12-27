@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagamento | RHAY NAILS</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #faf7f2;
+      font-family: Arial, sans-serif;
+      color: #554536;
+      text-align: center;
+    }
+    main {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 18px;
+      max-width: 360px;
+      margin: 20px;
+      box-shadow: 0 8px 30px #00000010;
+    }
+    h1 { color: #b18a50; }
+    button {
+      background: #b18a50;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 14px 22px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>RHAY NAILS</h1>
+    <h2 id="status">Verificando pagamento...</h2>
+    <p id="mensagem">Aguarde enquanto confirmamos seu sinal.</p>
+    <button id="whatsapp" hidden>Continuar para o WhatsApp</button>
+  </main>
+
+  <script>
+    async function verificar() {
+      const params = new URLSearchParams(location.search);
+      const order_nsu = params.get("order_nsu");
+      const transaction_nsu = params.get("transaction_nsu");
+      const slug = params.get("slug");
+
+      if (!order_nsu || !transaction_nsu || !slug) {
+        document.getElementById("status").textContent = "Pagamento não confirmado";
+        document.getElementById("mensagem").textContent =
+          "Não recebemos os dados necessários para confirmar. Entre em contato pelo WhatsApp.";
+        return;
+      }
+
+      try {
+        const resposta = await fetch("/api/verify-payment", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ order_nsu, transaction_nsu, slug })
+        });
+
+        const dados = await resposta.json();
+
+        if (dados.paid === true) {
+          document.getElementById("status").textContent = "Pagamento aprovado!";
+          document.getElementById("mensagem").textContent =
+            "Seu sinal foi confirmado. Continue para enviar seu agendamento.";
+          document.getElementById("whatsapp").hidden = false;
+          document.getElementById("whatsapp").onclick = () => {
+            location.href = "https://wa.me/5513955482368?text=" +
+              encodeURIComponent("Olá! Meu sinal da RHAY NAILS foi confirmado. Quero finalizar meu agendamento.");
+          };
+        } else {
+          document.getElementById("status").textContent = "Pagamento ainda não confirmado";
+          document.getElementById("mensagem").textContent =
+            "Entre em contato pelo WhatsApp para verificar seu pagamento.";
+        }
+      } catch {
+        document.getElementById("status").textContent = "Não foi possível verificar";
+        document.getElementById("mensagem").textContent =
+          "Tente novamente ou fale conosco pelo WhatsApp.";
+      }
+    }
+
+    verificar();
+  </script>
+</body>
+</html>
