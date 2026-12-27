@@ -1,130 +1,494 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RHAY NAILS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf7f2">
+<title>RHAY NAILS | Beleza em cada detalhe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fffdf9;color:#493b2b;font-family:Arial,sans-serif}
-header{text-align:center;padding:35px 15px;background:#fff}
-h1{color:#b18a45;letter-spacing:5px;font-size:32px}
-.subtitle{color:#9b825e;letter-spacing:2px}
-main{max-width:480px;margin:25px auto;padding:25px}
-.card{background:white;border:1px solid #eadfc9;border-radius:14px;padding:25px;box-shadow:0 5px 20px #00000008}
-h2{text-align:center;color:#b18a45}
-input,select{width:100%;padding:15px;margin:9px 0;border:1px solid #dfd2bd;border-radius:8px;background:#fffdf9;font-size:16px}
-button{width:100%;padding:17px;margin-top:15px;border:0;border-radius:8px;background:#b18a45;color:white;font-weight:bold;font-size:15px;cursor:pointer}
-button:disabled{opacity:.6}
-.info{text-align:center;color:#8b7658;font-size:13px;line-height:1.8;margin-top:20px}
-footer{text-align:center;padding:25px;color:#9b825e;font-size:12px}
+:root {
+  --fundo: #faf7f2;
+  --branco: #fffdfa;
+  --dourado: #b18b55;
+  --texto: #29251f;
+  --cinza: #81796e;
+  --borda: #e9e1d6;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: 92%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+}
+
+.logo {
+  font: 600 27px 'Playfair Display';
+  letter-spacing: 4px;
+}
+
+.logo span { color: var(--dourado); }
+
+nav {
+  display: flex;
+  gap: 22px;
+  font-size: 13px;
+}
+
+.botao {
+  display: inline-block;
+  background: var(--dourado);
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 3px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+  padding: 45px 0 75px;
+}
+
+.hero h1 {
+  font: 500 58px/1.1 'Playfair Display';
+  margin: 15px 0;
+}
+
+.hero p {
+  color: var(--cinza);
+  line-height: 1.8;
+}
+
+.hero img {
+  width: 100%;
+  height: 470px;
+  object-fit: cover;
+}
+
+.etiqueta {
+  color: var(--dourado);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+section { padding: 65px 0; }
+
+.titulo {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.titulo h2 {
+  font: 42px 'Playfair Display';
+  margin: 12px 0;
+}
+
+.titulo p {
+  color: var(--cinza);
+}
+
+.servicos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-conteudo { padding: 18px; }
+
+.card h3 {
+  font: 22px 'Playfair Display';
+  margin: 0;
+}
+
+.card p {
+  color: var(--cinza);
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 40px;
+}
+
+.preco {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--borda);
+  padding-top: 13px;
+  font-weight: bold;
+}
+
+.sinal {
+  color: var(--dourado);
+  font-size: 12px;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.galeria img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.agendamento {
+  background: #f0e9df;
+}
+
+.formulario {
+  background: white;
+  padding: 28px;
+  max-width: 650px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo label {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 13px;
+  border: 1px solid var(--borda);
+  background: white;
+  width: 100%;
+}
+
+.completo { grid-column: 1 / -1; }
+
+.total {
+  grid-column: 1 / -1;
+  background: var(--fundo);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.formulario button { grid-column: 1 / -1; }
+
+.sobre {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.sobre img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.sobre p {
+  color: var(--cinza);
+  line-height: 1.8;
+}
+
+footer {
+  background: #29251f;
+  color: white;
+  padding: 45px 0;
+  text-align: center;
+}
+
+footer p {
+  color: #d2c8bb;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+@media(max-width:750px) {
+  nav { display: none; }
+  .hero, .sobre { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 45px; }
+  .hero img { height: 350px; }
+  .servicos { grid-template-columns: 1fr 1fr; }
+  .galeria { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:450px) {
+  .servicos { grid-template-columns: 1fr; }
+  .formulario { grid-template-columns: 1fr; }
+  .campo, .completo, .total, .formulario button {
+    grid-column: 1;
+  }
+}
 </style>
 </head>
+
 <body>
 
-<header>
-<h1>RHAY NAILS</h1>
-<div class="subtitle">BELEZA • ELEGÂNCIA • AUTOCUIDADO</div>
+<header class="container">
+  <div class="logo">RHAY <span>NAILS</span></div>
+  <nav>
+    <a href="#inicio">INÍCIO</a>
+    <a href="#servicos">SERVIÇOS</a>
+    <a href="#galeria">GALERIA</a>
+    <a href="#agendar">AGENDAR</a>
+  </nav>
+  <a href="#agendar" class="botao">AGENDAR</a>
 </header>
 
 <main>
-<div class="card">
-<h2>Agende seu horário</h2>
 
-<form id="bookingForm">
-<input id="name" placeholder="Seu nome completo" required>
+<section class="container hero" id="inicio">
+  <div>
+    <div class="etiqueta">BELEZA · CUIDADO · ELEGÂNCIA</div>
+    <h1>Suas unhas em sua melhor versão.</h1>
+    <p>
+      Realce sua beleza com delicadeza, técnica e acabamento
+      profissional. Seu momento de cuidado começa aqui.
+    </p>
+    <a href="#agendar" class="botao">RESERVE SEU HORÁRIO</a>
+  </div>
 
-<select id="service" required>
-<option value="">Escolha seu serviço</option>
-<option value="Molde F1">Molde F1 — R$ 70,00</option>
-<option value="Manutenção">Manutenção — R$ 50,00</option>
-</select>
+  <img
+    src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=85"
+    alt="Unhas bem cuidadas e manicure elegante">
+</section>
 
-<input id="date" type="date" required>
-<input id="time" type="time" required>
+<section class="container" id="servicos">
+  <div class="titulo">
+    <div class="etiqueta">NOSSO MENU</div>
+    <h2>Serviços & cuidados</h2>
+    <p>Escolha o procedimento ideal para você.</p>
+  </div>
 
-<p class="info" id="depositInfo">Escolha um serviço para visualizar o sinal de 50%.</p>
+  <div class="servicos" id="listaServicos"></div>
+</section>
 
-<button type="submit" id="payButton">PAGAR SINAL VIA PIX</button>
-</form>
+<section class="container" id="galeria">
+  <div class="titulo">
+    <div class="etiqueta">RHAY NAILS</div>
+    <h2>Galeria</h2>
+    <p>Conheça estilos e acabamentos.</p>
+  </div>
 
-<p class="info">
-Pagamento seguro pela InfinitePay.<br>
-Seu agendamento será confirmado após a aprovação do pagamento.
-</p>
-</div>
+  <div class="galeria">
+    <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=85" alt="Unhas decoradas">
+    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=85" alt="Unhas em tom nude">
+    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" alt="Manicure elegante">
+  </div>
+</section>
 
-<div class="info">
-📍 Av. Raul Pompéia, 644<br>
-Ribeirópolis — Praia Grande/SP<br>
-📱 (13) 95548-2368<br>
-Instagram: @rhaynails4
-</div>
+<section class="agendamento" id="agendar">
+  <div class="container">
+    <div class="titulo">
+      <div class="etiqueta">RESERVE SEU MOMENTO</div>
+      <h2>Faça seu agendamento</h2>
+      <p>Preencha os dados para solicitar seu horário.</p>
+    </div>
+
+    <form class="formulario" id="formAgendamento">
+
+      <div class="campo completo">
+        <label>SEU NOME</label>
+        <input id="nome" required placeholder="Nome completo">
+      </div>
+
+      <div class="campo">
+        <label>WHATSAPP</label>
+        <input id="telefone" required placeholder="Seu telefone">
+      </div>
+
+      <div class="campo">
+        <label>SERVIÇO</label>
+        <select id="servico" required></select>
+      </div>
+
+      <div class="campo">
+        <label>DATA</label>
+        <input type="date" id="data" required>
+      </div>
+
+      <div class="campo">
+        <label>HORÁRIO</label>
+        <input type="time" id="horario" required>
+      </div>
+
+      <div class="campo completo">
+        <label>OBSERVAÇÕES</label>
+        <textarea id="observacao" placeholder="Alguma preferência?"></textarea>
+      </div>
+
+      <div class="total">
+        <span>Sinal de 50%</span>
+        <strong id="valorSinal">R$ 0,00</strong>
+      </div>
+
+      <button class="botao" type="submit">
+        CONTINUAR PARA PAGAMENTO
+      </button>
+
+      <small class="completo">
+        O horário será confirmado após a validação do sinal
+        e a confirmação da disponibilidade.
+      </small>
+
+    </form>
+  </div>
+</section>
+
+<section class="container sobre">
+  <img
+    src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1000&q=85"
+    alt="Detalhe de manicure">
+
+  <div>
+    <div class="etiqueta">RHAY NAILS</div>
+    <h2 style="font:42px 'Playfair Display'">
+      Seu cuidado merece atenção.
+    </h2>
+    <p>
+      Um atendimento acolhedor, com atenção à beleza,
+      ao conforto e aos detalhes de cada procedimento.
+    </p>
+    <a class="botao" href="https://instagram.com/rhaynails4" target="_blank">
+      CONHEÇA NOSSO INSTAGRAM
+    </a>
+  </div>
+</section>
+
 </main>
 
-<footer>RHAY NAILS • SUA BELEZA MERECE ESSE CARINHO</footer>
+<footer>
+  <div class="logo">RHAY <span>NAILS</span></div>
+  <p>
+    Av. Raul Pompéia, 644<br>
+    Ribeirópolis — Praia Grande/SP<br><br>
+    WhatsApp: (13) 95548-2368<br>
+    Instagram: @rhaynails4
+  </p>
+  <a class="botao" href="https://wa.me/5513955482368" target="_blank">
+    FALAR NO WHATSAPP
+  </a>
+</footer>
 
 <script>
-const service=document.getElementById("service");
-const depositInfo=document.getElementById("depositInfo");
-const form=document.getElementById("bookingForm");
-const button=document.getElementById("payButton");
+const servicos = [
+  {id:"f1",nome:"Molde F1",valor:70,foto:"https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85"},
+  {id:"manutencao",nome:"Manutenção",valor:50,foto:"https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=85"},
+  {id:"tips",nome:"Gel na tips",valor:100,foto:"https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=85"},
+  {id:"postica",nome:"Postiça realista",valor:30,foto:"https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85"},
+  {id:"russo",nome:"Molde russo",valor:75,foto:"https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=85"},
+  {id:"banho",nome:"Banho de gel",valor:60,foto:"https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=85"},
+  {id:"gel",nome:"Esmaltação em gel",valor:60,foto:"https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85"},
+  {id:"pe",nome:"Esmaltação tradicional — pé",valor:40,foto:"https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=85"},
+  {id:"mao",nome:"Esmaltação tradicional — mão",valor:35,foto:"https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=85"}
+];
 
-const deposits={
- "Molde F1":3500,
- "Manutenção":2500
-};
+const lista = document.getElementById("listaServicos");
+const select = document.getElementById("servico");
 
-service.addEventListener("change",()=>{
- const value=deposits[service.value];
- depositInfo.textContent=value
- ? "Sinal de 50%: R$ "+(value/100).toFixed(2).replace(".",",")
- : "Escolha um serviço para visualizar o sinal de 50%.";
+function moeda(valor) {
+  return valor.toLocaleString("pt-BR", {
+    style:"currency", currency:"BRL"
+  });
+}
+
+servicos.forEach(s => {
+  lista.innerHTML += `
+    <article class="card">
+      <img src="${s.foto}" alt="${s.nome}" loading="lazy">
+      <div class="card-conteudo">
+        <h3>${s.nome}</h3>
+        <p>Atendimento cuidadoso e acabamento delicado.</p>
+        <div class="preco">
+          <span>${moeda(s.valor)}</span>
+          <span class="sinal">Sinal ${moeda(s.valor/2)}</span>
+        </div>
+      </div>
+    </article>`;
+
+  select.add(new Option(
+    `${s.nome} — ${moeda(s.valor)}`, s.id
+  ));
 });
 
-form.addEventListener("submit",async(event)=>{
- event.preventDefault();
+function atualizarSinal() {
+  const escolhido = servicos.find(s => s.id === select.value);
+  document.getElementById("valorSinal").textContent =
+    escolhido ? moeda(escolhido.valor/2) : moeda(0);
+}
 
- const name=document.getElementById("name").value.trim();
- const selectedService=service.value;
- const date=document.getElementById("date").value;
- const time=document.getElementById("time").value;
+select.addEventListener("change", atualizarSinal);
+atualizarSinal();
 
- if(!deposits[selectedService]){
-  alert("Serviço ou valor de sinal não cadastrado.");
-  return;
- }
+document.getElementById("formAgendamento")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
 
- button.disabled=true;
- button.textContent="GERANDO PAGAMENTO...";
+  const escolhido = servicos.find(s => s.id === select.value);
 
- try{
-  const response=await fetch("/api/create-checkout",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    name,
-    service:selectedService,
-    date,
-    time
-   })
-  });
+  const mensagem =
+    `Olá! Quero solicitar um agendamento na RHAY NAILS.\n\n` +
+    `Nome: ${document.getElementById("nome").value}\n` +
+    `Telefone: ${document.getElementById("telefone").value}\n` +
+    `Serviço: ${escolhido.nome}\n` +
+    `Valor: ${moeda(escolhido.valor)}\n` +
+    `Sinal: ${moeda(escolhido.valor/2)}\n` +
+    `Data: ${document.getElementById("data").value}\n` +
+    `Horário: ${document.getElementById("horario").value}\n` +
+    `Observações: ${document.getElementById("observacao").value}`;
 
-  const result=await response.json();
+  const url = "https://wa.me/5513955482368?text=" +
+    encodeURIComponent(mensagem);
 
-  if(!response.ok||!result.checkoutUrl){
-   throw new Error(result.error||"Não foi possível gerar o pagamento.");
-  }
-
-  window.location.href=result.checkoutUrl;
-
- }catch(error){
-  alert(error.message);
-  button.disabled=false;
-  button.textContent="PAGAR SINAL VIA PIX";
- }
+  window.open(url, "_blank");
 });
 </script>
+
 </body>
 </html>
