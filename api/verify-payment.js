@@ -7,14 +7,17 @@ export default async function handler(req, res) {
     const { order_nsu, transaction_nsu, slug } = req.body || {};
 
     if (!order_nsu || !transaction_nsu || !slug) {
-      return res.status(400).json({ error: "Dados do pagamento incompletos" });
+      return res.status(400).json({ error: "Dados incompletos" });
     }
 
     const response = await fetch(
       "https://api.checkout.infinitepay.io/payment_check",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Api-Key": process.env.INFINITEPAY_API_KEY
+        },
         body: JSON.stringify({
           handle: process.env.INFINITEPAY_HANDLE,
           order_nsu,
@@ -27,14 +30,14 @@ export default async function handler(req, res) {
     const data = await response.json();
 
     if (!response.ok) {
-      return res.status(502).json({ error: "Falha ao consultar pagamento" });
+      return res.status(502).json({ error: "Erro na InfinitePay" });
     }
 
     return res.status(200).json({
       paid: data.paid === true
     });
 
-  } catch (error) {
-    return res.status(500).json({ error: "Erro ao verificar pagamento" });
+  } catch {
+    return res.status(500).json({ error: "Erro interno" });
   }
 }
