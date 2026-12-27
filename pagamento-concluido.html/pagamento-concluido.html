@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamento confirmado | RHAY NAILS</title>
+<style>
+body {
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:#faf7f2;
+  color:#554536;
+  font-family:Arial,sans-serif;
+  text-align:center;
+}
+main {
+  background:white;
+  padding:35px 24px;
+  border-radius:18px;
+  max-width:390px;
+  margin:20px;
+  box-shadow:0 8px 30px #0001;
+}
+h1 {color:#b18b55}
+button {
+  background:#b18b55;
+  color:white;
+  border:0;
+  padding:15px 22px;
+  border-radius:8px;
+  font-size:15px;
+  width:100%;
+  margin-top:15px;
+}
+a {color:#9b7848}
+</style>
+</head>
+<body>
+<main>
+<h1>RHAY NAILS</h1>
+<h2 id="status">Verificando seu pagamento...</h2>
+<p id="mensagem">Aguarde enquanto confirmamos seu sinal.</p>
+<a id="recibo" hidden target="_blank">Ver comprovante InfinitePay</a>
+<button id="whatsapp" hidden>Enviar agendamento pelo WhatsApp</button>
+</main>
+
+<script>
+async function verificar() {
+  const p = new URLSearchParams(location.search);
+  const order = p.get("order_nsu");
+  const transaction = p.get("transaction_nsu");
+  const slug = p.get("slug");
+  const receipt = p.get("receipt_url");
+
+  let booking;
+  try {
+    booking = JSON.parse(sessionStorage.getItem("rhay_booking"));
+  } catch {}
+
+  if (!order || !transaction || !slug ||
+      !booking || booking.order_nsu !== order) {
+    document.getElementById("status").textContent =
+      "Não foi possível confirmar";
+    document.getElementById("mensagem").textContent =
+      "Entre em contato pelo WhatsApp para conferirmos seu pagamento.";
+    return;
+  }
+
+  try {
+    const r = await fetch("/api/verify-payment", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        order_nsu:order,
+        transaction_nsu:transaction,
+        slug:slug
+      })
+    });
+
+    const result = await r.json();
+
+    if (!r.ok || result.paid !== true) {
+      throw new Error("Pagamento não confirmado");
+    }
+
+    document.getElementById("status").textContent =
+      "Sinal confirmado!";
+    document.getElementById("mensagem").textContent =
+      "Seu pagamento foi aprovado. Envie os dados para finalizar seu agendamento.";
+
+    if (receipt) {
+      const link = document.getElementById("recibo");
+      link.href = receipt;
+      link.hidden = false;
+    }
+
+    document.getElementById("whatsapp").hidden = false;
+    document.getElementById("whatsapp").onclick = () => {
+      const mensagem =
+`Olá! Fiz meu pagamento e quero finalizar meu agendamento na RHAY NAILS.
+
+Nome: ${booking.nome}
+Telefone: ${booking.telefone}
+Serviço: ${booking.servico}
+Data: ${booking.data}
+Horário: ${booking.horario}
+
+Valor do serviço: R$ ${Number(booking.valor).toFixed(2)}
+Sinal pago: R$ ${Number(booking.sinal).toFixed(2)}
+Restante: R$ ${(Number(booking.valor)-Number(booking.sinal)).toFixed(2)}
+
+Pagamento confirmado pela InfinitePay.
+Comprovante: ${receipt || "Disponível no checkout"}
+
+Observações: ${booking.observacao || "Nenhuma"}`;
+
+      window.location.href =
+        "https://wa.me/5513955482368?text=" +
+        encodeURIComponent(mensagem);
+    };
+
+  } catch {
+    document.getElementById("status").textContent =
+      "Pagamento ainda não confirmado";
+    document.getElementById("mensagem").textContent =
+      "Não finalize o agendamento ainda. Fale conosco pelo WhatsApp.";
+  }
+}
+
+verificar();
+</script>
+</body>
+</html>
